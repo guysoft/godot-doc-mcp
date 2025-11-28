@@ -15,10 +15,10 @@ export function createLogger(level: LogLevel = "info"): Logger {
   const enabled = (name: LogLevel) => idx >= levels.indexOf(name);
   return {
     debug(msg, meta) {
-      if (enabled("debug")) console.debug(format("debug", msg, meta));
+      if (enabled("debug")) console.error(format("debug", msg, meta));
     },
     info(msg, meta) {
-      if (enabled("info")) console.info(format("info", msg, meta));
+      if (enabled("info")) console.error(format("info", msg, meta));
     },
     warn(msg, meta) {
       if (enabled("warn")) console.warn(format("warn", msg, meta));
